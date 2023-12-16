@@ -97,7 +97,8 @@ public class IntegrityModule: Module {
                 )
             }
             
-            return continuation.resume(returning: .success(result: String(decoding: data, as: UTF8.self)))
+            let base64EncodedData = data.base64EncodedString()
+            return continuation.resume(returning: .success(result: base64EncodedData))
             
         case .keyIdentifier(let string):
             guard let string = string else {
@@ -164,7 +165,7 @@ public class IntegrityModule: Module {
             let result = await withCheckedContinuation { continuation in
                 service.attestKey(keyIdentifier, clientDataHash: hash) { result, error in
                     return self.appAttestCompletion(
-                        result: AppAttestSuccessResult.attestation(data: result.base64EncodedString()),
+                        result: AppAttestSuccessResult.attestation(data: result),
                         error: error,
                         continuation: continuation
                     )
@@ -173,7 +174,7 @@ public class IntegrityModule: Module {
                         
             switch (result) {
             case .error(let error): throw IntegrityModuleException(appAttestError: error)
-            case .success(let result): return result
+            case .success(let result): return result.base64EncodedString()
             }
             
         }
