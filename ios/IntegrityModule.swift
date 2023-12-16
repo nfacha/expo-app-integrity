@@ -164,7 +164,7 @@ public class IntegrityModule: Module {
             let result = await withCheckedContinuation { continuation in
                 service.attestKey(keyIdentifier, clientDataHash: hash) { result, error in
                     return self.appAttestCompletion(
-                        result: AppAttestSuccessResult.attestation(data: result),
+                        result: AppAttestSuccessResult.attestation(data: result.base64EncodedString()),
                         error: error,
                         continuation: continuation
                     )
