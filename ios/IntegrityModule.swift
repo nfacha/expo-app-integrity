@@ -174,7 +174,7 @@ public class IntegrityModule: Module {
                         
             switch (result) {
             case .error(let error): throw IntegrityModuleException(appAttestError: error)
-            case .success(let result): return result.base64EncodedString()
+            case .success(let result): return result
             }
             
         }
