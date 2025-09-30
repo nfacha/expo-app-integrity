@@ -1,6 +1,6 @@
 {
   "name": "expo-app-integrity",
-  "version": "0.2.6",
+  "version": "0.2.7",
   "description": "App Attest and App Integrity APIs",
   "main": "build/index.js",
   "types": "build/index.d.ts",
@@ -37,8 +37,8 @@
     "expo": "*",
     "react": "*",
     "react-native": "*",
-    "expo-secure-store": "~14.2.4",
-    "expo-build-properties": "~0.14.8",
-    "expo-device": "~7.1.4"
+    "expo-build-properties": "~1.0.9",
+    "expo-device": "~8.0.8",
+    "expo-secure-store": "~15.0.7"
   }
 }
